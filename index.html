@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Grade Management System</title>
+  </head>
+  <body>
+    <h1>Student Grade Management System ( Console Based )</h1>
+    <h3>Go to Console to operate Student Grade Management System</h3>
+
+    <script>
+      let students = [];
+      let idCounter = 1;
+
+      function addStudent(name, marks) {
+  
+        if (typeof marks !== "number" || marks < 0 || marks > 100) {
+          console.log(`Invalid marks for ${name}. Marks should be 0–100.`);
+          return null;
+        }
+
+        let grade;
+
+        if (marks >= 80 && marks <= 100) {
+          grade = "Got A+";
+        } else if (marks >= 70) {
+          grade = "Got A";
+        } else if (marks >= 60) {
+          grade = "Got B";
+        } else if (marks >= 50) {
+          grade = "Got C";
+        } else if (marks >= 40) {
+          grade = "Got D";
+        } else {
+          grade = "Sadly, Failed";
+        }
+
+        let student = {
+          id: idCounter++,
+          name: name,
+          marks: marks,
+          grade: grade,
+        };
+
+    
+        if (grade === "Sadly, Failed") {
+          console.log(` ${name} failed with ${marks} marks. Auto-deleted.`);
+        } else {
+          students.push(student);
+        }
+
+        return student;
+      }
+
+      function searchStudent(id) {
+        switch (true) {
+          case students.length === 0:
+            result = "No match and no student found";
+            break;
+          default:
+            result = students.find((s) => s.id === id) || "Students Not Found";
+        }
+        return result;
+      }
+
+      //All student show
+      function showStudents() {
+        console.log(".....Here is the list of Students.....");
+        if (students.length === 0) {
+          console.log("No students available.");
+        }
+        for (let i = 0; i < students.length; i++) {
+          console.log(`
+          ${students[i].id}. ${students[i].name} - Marks: ${students[i].marks}, Grade:  ${students[i].grade}
+          `);
+        }
+      }
+
+      function totalMarks() {
+        let i = 0;
+        let total = 0;
+
+        while (i < students.length) {
+          total += students[i].marks;
+          i++;
+        }
+        return total;
+      }
+
+      function showMsg() {
+        let printed = false;
+        do {
+          console.log("Welcome: Student Grade Management System");
+          printed = true;
+        } while (!printed);
+      }
+
+      //Student Details
+      function showStudentsDetails(student) {
+        console.log("Student Details Here");
+        for (let key in student) {
+          console.log(`${key} : ${student[key]}`);
+        }
+      }
+
+      let deleteStudent = function (id) {
+        let index = students.findIndex((s) => s.id === id);
+
+        if (index !== -1) {
+          students.splice(index, 1);
+          return "Student Deleted Successfully";
+        } else {
+          return "Student Not Found";
+        }
+      };
+
+      let averageMarks = () => {
+        if (students.length === 0) return 0;
+        return totalMarks() / students.length;
+      };
+
+      showMsg();
+      addStudent("AL Mamun", 98);
+      addStudent("Rafiq", 85);
+      addStudent("Raz", 20);  
+      addStudent("Abdur", 70);
+      addStudent("Munshi", 60);
+      addStudent("Karim", 40);
+
+      showStudents();
+
+      console.log(searchStudent(1));
+
+      showStudentsDetails(students[1]);
+
+      console.log("Total Marks", totalMarks());
+      console.log("Average Marks", averageMarks());
+
+      console.log(deleteStudent(3)); // if exists
+      showStudents();
+
+      console.log(totalMarks());
+
+    </script>
+  </body>
+</html>
